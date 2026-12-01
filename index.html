@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top's Card Collection — HOME</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">🃏 Top's Cards</a>
+      <nav class="nav">
+        <a href="index.html" class="active">HOME</a>
+        <a href="cards.html">Cardlist</a>
+        <a href="cards.html?game=yugioh">Yugioh!</a>
+        <a href="cards.html?game=onepiece">Onepiece</a>
+        <div id="auth-nav" class="auth-nav"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>คอลเลกชันการ์ดของทอป</h1>
+      <p>รวมการ์ด Yu-Gi-Oh! และ One Piece Card Game ที่สะสมไว้</p>
+      <a href="cards.html" class="btn">ดูการ์ดทั้งหมด →</a>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="num" id="stat-total">0</div><div class="lbl">การ์ดทั้งหมด (ใบ)</div></div>
+      <div class="stat"><div class="num" id="stat-yugioh">0</div><div class="lbl">Yu-Gi-Oh!</div></div>
+      <div class="stat"><div class="num" id="stat-onepiece">0</div><div class="lbl">One Piece</div></div>
+    </section>
+
+    <h2 class="section-title">เลือกหมวดการ์ด</h2>
+    <section class="games">
+      <a href="cards.html?game=yugioh" class="game-tile yugioh">
+        <h2>Yu-Gi-Oh!</h2>
+        <p><span id="kinds-yugioh">0</span> แบบ · Monster / Spell / Trap</p>
+      </a>
+      <a href="cards.html?game=onepiece" class="game-tile onepiece">
+        <h2>One Piece</h2>
+        <p><span id="kinds-onepiece">0</span> แบบ · Leader / Character / Event / Stage</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>© Top's Card Collection</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cards.js"></script>
+  <script>
+    const sumQty = (list) => list.reduce((s, c) => s + (c.qty || 1), 0);
+    const byGame = (g) => CARDS.filter((c) => c.game === g);
+    document.getElementById("stat-total").textContent = sumQty(CARDS);
+    for (const g of Object.keys(GAMES)) {
+      document.getElementById("stat-" + g).textContent = sumQty(byGame(g));
+      document.getElementById("kinds-" + g).textContent = byGame(g).length;
+    }
+  </script>
+</body>
+</html>

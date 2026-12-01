@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top's Card Collection — Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">🃏 Top's Cards</a>
+      <nav class="nav">
+        <a href="index.html">HOME</a>
+        <a href="cards.html">Cardlist</a>
+        <a href="cards.html?game=yugioh">Yugioh!</a>
+        <a href="cards.html?game=onepiece">Onepiece</a>
+        <div id="auth-nav" class="auth-nav"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form class="auth-card" id="register-form" novalidate>
+      <h1>Register</h1>
+      <p class="auth-sub">สมัครสมาชิกเพื่อเข้าใช้งาน Top's Cards</p>
+
+      <label>ชื่อผู้ใช้
+        <input type="text" name="username" required minlength="3" maxlength="30" autocomplete="username" />
+      </label>
+      <label>อีเมล
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)
+        <input type="password" name="password" required minlength="6" autocomplete="new-password" />
+      </label>
+      <label>ยืนยันรหัสผ่าน
+        <input type="password" name="confirm" required minlength="6" autocomplete="new-password" />
+      </label>
+
+      <p class="form-msg" id="msg" hidden></p>
+      <button type="submit" class="btn full">สมัครสมาชิก</button>
+      <p class="auth-alt">มีบัญชีแล้ว? <a href="login.html">เข้าสู่ระบบ</a></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const form = document.getElementById("register-form");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const username = f.get("username").trim();
+      const email = f.get("email").trim();
+      const password = f.get("password");
+
+      if (username.length < 3) return showMessage(msg, "ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร");
+      if (!email) return showMessage(msg, "กรุณากรอกอีเมล");
+      if (password.length < 6) return showMessage(msg, "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+      if (password !== f.get("confirm")) return showMessage(msg, "รหัสผ่านทั้งสองช่องไม่ตรงกัน");
+
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { username },
+          emailRedirectTo: location.origin + location.pathname.replace(/register\.html$/, "login.html"),
+        },
+      });
+      btn.disabled = false;
+
+      if (error) return showMessage(msg, authErrorText(error));
+      if (data.session) {
+        location.href = "index.html"; // ปิดการยืนยันอีเมลไว้ → เข้าสู่ระบบทันที
+      } else {
+        form.reset();
+        showMessage(msg, "สมัครสำเร็จ! กรุณาเปิดอีเมลเพื่อยืนยันบัญชี แล้วจึงเข้าสู่ระบบ", "success");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top's Card Collection — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">🃏 Top's Cards</a>
+      <nav class="nav">
+        <a href="index.html">HOME</a>
+        <a href="cards.html">Cardlist</a>
+        <a href="cards.html?game=yugioh">Yugioh!</a>
+        <a href="cards.html?game=onepiece">Onepiece</a>
+        <div id="auth-nav" class="auth-nav"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form class="auth-card" id="login-form" novalidate>
+      <h1>Login</h1>
+      <p class="auth-sub">เข้าสู่ระบบ Top's Cards</p>
+
+      <label>อีเมล
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>รหัสผ่าน
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+
+      <p class="form-msg" id="msg" hidden></p>
+      <button type="submit" class="btn full">เข้าสู่ระบบ</button>
+      <p class="auth-alt">
+        <a href="#" id="forgot">ลืมรหัสผ่าน?</a> ·
+        ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิก</a>
+      </p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const form = document.getElementById("login-form");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const email = f.get("email").trim();
+      const password = f.get("password");
+      if (!email || !password) return showMessage(msg, "กรุณากรอกอีเมลและรหัสผ่าน");
+
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+
+      if (error) return showMessage(msg, authErrorText(error));
+      location.href = "index.html";
+    });
+
+    // ลืมรหัสผ่าน → ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล
+    document.getElementById("forgot").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const email = new FormData(form).get("email").trim();
+      if (!email) return showMessage(msg, "กรอกอีเมลก่อน แล้วกด 'ลืมรหัสผ่าน?' อีกครั้ง");
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + location.pathname.replace(/login\.html$/, "reset-password.html"),
+      });
+      if (error) return showMessage(msg, authErrorText(error));
+      showMessage(msg, "ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมลแล้ว", "success");
+    });
+  </script>
+</body>
+</html>
