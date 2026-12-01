@@ -1,0 +1,75 @@
+/* ===== หน้า Login / Register / Reset: ธีมฟ้าเดียวกับ HOME + ภาพ exodia ===== */
+/* ใช้คู่กับ home.css (body.home ให้ header สีขาว ฟอนต์ Prompt และพื้นสว่าง) */
+
+.auth-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: calc(100vh - 72px);
+}
+
+/* ฝั่งซ้าย: ภาพ exodia + ซ้อนโทนน้ำเงิน-ฟ้า */
+.auth-visual {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  padding: 48px;
+  color: #fff;
+}
+.auth-visual::before {
+  content: ""; position: absolute; inset: -12px; z-index: -2;
+  background: url("../Image/exodia.jpeg") center 30% / cover no-repeat;
+  filter: saturate(1.1) contrast(1.05) blur(1px);
+  transform: scale(1.03);
+}
+.auth-visual::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(13, 35, 64, 0.15) 0%, rgba(13, 35, 64, 0.55) 55%, rgba(13, 35, 64, 0.94) 100%),
+    linear-gradient(120deg, rgba(47, 128, 237, 0.35) 0%, rgba(86, 204, 242, 0) 60%);
+}
+.auth-visual .hero-badge { margin-bottom: 14px; }
+.auth-visual h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.25; margin: 0 0 10px; font-weight: 700; text-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+.auth-visual h2 .hl { background: linear-gradient(90deg, #8be3ff, var(--h-sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.auth-visual p { margin: 0; max-width: 420px; color: #dce9fb; font-weight: 300; }
+
+/* ฝั่งขวา: การ์ดฟอร์มสีขาว */
+.auth-panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 24px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(86, 204, 242, 0.18), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(47, 128, 237, 0.10), transparent 45%),
+    var(--h-bg);
+}
+.home .auth-card {
+  width: 100%; max-width: 420px; margin: 0;
+  background: #fff; border: 1px solid var(--h-line); border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(13, 35, 64, 0.12);
+  padding: 36px 34px;
+}
+.home .auth-card h1 { color: var(--h-ink); font-size: 2rem; font-weight: 700; }
+.home .auth-sub { color: var(--h-muted); }
+.home .auth-card label { color: var(--h-ink); font-weight: 500; }
+.home .auth-card input {
+  background: #f7fafd; border: 1.5px solid var(--h-line); color: var(--h-ink);
+  border-radius: 12px; padding: 12px 16px;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.home .auth-card input:focus { outline: none; background: #fff; border-color: var(--h-blue); box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.15); }
+.home .auth-card .btn.full {
+  background: var(--h-grad); color: #fff; border-radius: 999px; padding: 13px;
+  box-shadow: 0 8px 22px rgba(47, 128, 237, 0.35); transition: transform .15s, box-shadow .15s;
+}
+.home .auth-card .btn.full:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(47, 128, 237, 0.45); }
+.home .auth-alt { color: var(--h-muted); }
+.home .auth-alt a { color: var(--h-blue); text-decoration: none; font-weight: 500; }
+.home .auth-alt a:hover { text-decoration: underline; }
+.home .form-msg.error { background: #fdecea; color: #c0392b; border-color: #f5c6c0; }
+.home .form-msg.success { background: #e8f7ee; color: #1e8449; border-color: #bfe8cf; }
+
+@media (max-width: 860px) {
+  .auth-split { grid-template-columns: 1fr; min-height: 0; }
+  .auth-visual { min-height: 240px; padding: 28px 24px 64px; }
+  .auth-visual::before { background-position: center 25%; }
+  .auth-panel { padding: 0 16px 48px; background: var(--h-bg); }
+  .home .auth-card { margin-top: -36px; position: relative; padding: 28px 22px; }
+}

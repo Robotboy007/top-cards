@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top's Card Collection — Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/auth.css" />
 </head>
-<body>
+<body class="home auth-page">
   <header class="site-header">
     <div class="container">
-      <a href="index.html" class="logo">🃏 Top's Cards</a>
+      <a href="index.html" class="logo">🃏 Top's <b>Cards</b></a>
       <nav class="nav">
         <a href="index.html">HOME</a>
         <a href="cards.html">Cardlist</a>
@@ -20,7 +25,15 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="auth-split">
+    <aside class="auth-visual">
+      <div>
+        <span class="hero-badge">Card Collection</span>
+        <h2>เริ่มสะสมกับ<br /><span class="hl">Top's Cards</span></h2>
+        <p>สมัครสมาชิกเพื่อเข้าดูคอลเลกชันการ์ดทั้งหมด</p>
+      </div>
+    </aside>
+    <div class="auth-panel">
     <form class="auth-card" id="register-form" novalidate>
       <h1>Register</h1>
       <p class="auth-sub">สมัครสมาชิกเพื่อเข้าใช้งาน Top's Cards</p>
@@ -42,6 +55,7 @@
       <button type="submit" class="btn full">สมัครสมาชิก</button>
       <p class="auth-alt">มีบัญชีแล้ว? <a href="login.html">เข้าสู่ระบบ</a></p>
     </form>
+    </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
