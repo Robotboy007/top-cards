@@ -48,6 +48,9 @@
     const form = document.getElementById("login-form");
     const msg = document.getElementById("msg");
 
+    // เข้าสู่ระบบอยู่แล้ว → ไปหน้าที่ต้องการเลย
+    sb.auth.getSession().then(({ data }) => { if (data.session) location.replace(nextPage()); });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = new FormData(form);
@@ -61,7 +64,7 @@
       btn.disabled = false;
 
       if (error) return showMessage(msg, authErrorText(error));
-      location.href = "index.html";
+      location.href = nextPage();
     });
 
     // ลืมรหัสผ่าน → ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมล

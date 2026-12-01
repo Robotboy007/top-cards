@@ -51,6 +51,9 @@
     const form = document.getElementById("register-form");
     const msg = document.getElementById("msg");
 
+    // เข้าสู่ระบบอยู่แล้ว → ไปหน้าที่ต้องการเลย
+    sb.auth.getSession().then(({ data }) => { if (data.session) location.replace(nextPage()); });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = new FormData(form);
@@ -77,7 +80,7 @@
 
       if (error) return showMessage(msg, authErrorText(error));
       if (data.session) {
-        location.href = "index.html"; // ปิดการยืนยันอีเมลไว้ → เข้าสู่ระบบทันที
+        location.href = nextPage(); // ปิดการยืนยันอีเมลไว้ → เข้าสู่ระบบทันที
       } else {
         form.reset();
         showMessage(msg, "สมัครสำเร็จ! กรุณาเปิดอีเมลเพื่อยืนยันบัญชี แล้วจึงเข้าสู่ระบบ", "success");

@@ -48,10 +48,37 @@ async function renderAuthNav() {
   out.textContent = "Logout";
   out.addEventListener("click", async () => {
     await sb.auth.signOut();
-    location.href = "index.html";
+    location.href = "login.html";
   });
   box.append(who, out);
 }
 
-sb.auth.onAuthStateChange(() => renderAuthNav());
+// ===== บังคับเข้าสู่ระบบ =====
+// หน้าที่มี <body data-require-auth> จะถูกพาไปหน้า login.html ถ้ายังไม่ได้เข้าสู่ระบบ
+// (เนื้อหาถูกซ่อนด้วย CSS จนกว่าจะตรวจเสร็จ)
+const PROTECTED = document.body.hasAttribute("data-require-auth");
+
+function goToLogin() {
+  const here = location.pathname.split("/").pop() + location.search;
+  location.replace("login.html?next=" + encodeURIComponent(here));
+}
+
+// หน้าที่จะกลับไปหลังเข้าสู่ระบบ (อนุญาตเฉพาะไฟล์ในเว็บเรา กันการพาไปเว็บอื่น)
+function nextPage() {
+  const next = new URLSearchParams(location.search).get("next") || "";
+  return /^[\w-]+\.html(\?[\w=&%-]*)?$/.test(next) ? next : "index.html";
+}
+
+async function checkAuthGuard() {
+  if (!PROTECTED) return;
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return goToLogin();
+  document.body.removeAttribute("data-require-auth"); // แสดงเนื้อหา
+}
+
+sb.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT" && PROTECTED) return goToLogin();
+  renderAuthNav();
+});
+checkAuthGuard();
 renderAuthNav();
