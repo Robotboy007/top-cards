@@ -4,12 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top's Card Collection — HOME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
-<body data-require-auth>
+<body class="home" data-require-auth>
+  <div class="topbar">
+    <div class="container">
+      <span>🃏 คอลเลกชัน Yu-Gi-Oh! &amp; One Piece Card Game</span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container">
-      <a href="index.html" class="logo">🃏 Top's Cards</a>
+      <a href="index.html" class="logo">🃏 Top's <b>Cards</b></a>
       <nav class="nav">
         <a href="index.html" class="active">HOME</a>
         <a href="cards.html">Cardlist</a>
@@ -20,33 +30,70 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>คอลเลกชันการ์ดของทอป</h1>
-      <p>รวมการ์ด Yu-Gi-Oh! และ One Piece Card Game ที่สะสมไว้</p>
-      <a href="cards.html" class="btn">ดูการ์ดทั้งหมด →</a>
+  <main>
+    <!-- ===== Hero: ภาพพื้นหลัง compose.webp + โทนฟ้า ===== -->
+    <section class="home-hero">
+      <div class="container hero-inner">
+        <span class="hero-badge">Card Collection</span>
+        <h1>คอลเลกชันการ์ด<br />ของ<span class="hl">ทอป</span></h1>
+        <p>รวมการ์ด Yu-Gi-Oh! และ One Piece Card Game ที่สะสมไว้ ค้นหา ดูรายละเอียด และจัดการคอลเลกชันได้ในที่เดียว</p>
+        <div class="hero-actions">
+          <a href="cards.html" class="btn-grad">ดูการ์ดทั้งหมด</a>
+          <a href="cards.html?game=yugioh" class="btn-ghost">Yugioh!</a>
+          <a href="cards.html?game=onepiece" class="btn-ghost">Onepiece</a>
+        </div>
+      </div>
     </section>
 
-    <section class="stats">
-      <div class="stat"><div class="num" id="stat-total">0</div><div class="lbl">การ์ดทั้งหมด (ใบ)</div></div>
-      <div class="stat"><div class="num" id="stat-yugioh">0</div><div class="lbl">Yu-Gi-Oh!</div></div>
-      <div class="stat"><div class="num" id="stat-onepiece">0</div><div class="lbl">One Piece</div></div>
+    <!-- ===== Stats ===== -->
+    <section class="container home-stats">
+      <div class="hstat"><div class="num" id="stat-total">0</div><div class="lbl">การ์ดทั้งหมด (ใบ)</div></div>
+      <div class="hstat"><div class="num" id="stat-yugioh">0</div><div class="lbl">Yu-Gi-Oh!</div></div>
+      <div class="hstat"><div class="num" id="stat-onepiece">0</div><div class="lbl">One Piece</div></div>
     </section>
 
-    <h2 class="section-title">เลือกหมวดการ์ด</h2>
-    <section class="games">
-      <a href="cards.html?game=yugioh" class="game-tile yugioh">
-        <h2>Yu-Gi-Oh!</h2>
-        <p><span id="kinds-yugioh">0</span> แบบ · Monster / Spell / Trap</p>
-      </a>
-      <a href="cards.html?game=onepiece" class="game-tile onepiece">
-        <h2>One Piece</h2>
-        <p><span id="kinds-onepiece">0</span> แบบ · Leader / Character / Event / Stage</p>
-      </a>
+    <!-- ===== หมวดการ์ด ===== -->
+    <section class="container home-section">
+      <div class="section-head">
+        <h2>เลือกหมวดการ์ด</h2>
+        <p>แยกตามเกม เลือกหมวดที่ต้องการเพื่อดูรายการการ์ดทั้งหมด</p>
+      </div>
+      <div class="cat-grid">
+        <a href="cards.html?game=yugioh" class="cat-card">
+          <div class="cat-thumb ygo"></div>
+          <div class="cat-body">
+            <span class="cat-tag">Yu-Gi-Oh!</span>
+            <h3>การ์ดยูกิ</h3>
+            <p><b id="kinds-yugioh">0</b> แบบ · Monster / Spell / Trap</p>
+            <span class="cat-link">ดูการ์ด →</span>
+          </div>
+        </a>
+        <a href="cards.html?game=onepiece" class="cat-card">
+          <div class="cat-thumb op"></div>
+          <div class="cat-body">
+            <span class="cat-tag op">One Piece</span>
+            <h3>การ์ดวันพีซ</h3>
+            <p><b id="kinds-onepiece">0</b> แบบ · Leader / Character / Event / Stage</p>
+            <span class="cat-link">ดูการ์ด →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== การ์ดแนะนำ ===== -->
+    <section class="container home-section">
+      <div class="section-head">
+        <h2>การ์ดในคอลเลกชัน</h2>
+        <p>ตัวอย่างการ์ดที่มีรูปภาพ</p>
+      </div>
+      <div class="feature-grid" id="feature-grid"></div>
+      <div class="center"><a href="cards.html" class="btn-grad">ดูการ์ดทั้งหมด</a></div>
     </section>
   </main>
 
-  <footer>© Top's Card Collection</footer>
+  <footer class="home-footer">
+    <div class="container">© Top's Card Collection</div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js"></script>
@@ -60,6 +107,23 @@
       document.getElementById("stat-" + g).textContent = sumQty(byGame(g));
       document.getElementById("kinds-" + g).textContent = byGame(g).length;
     }
+
+    // การ์ดแนะนำ: 8 ใบแรกที่มีรูป
+    const grid = document.getElementById("feature-grid");
+    CARDS.filter((c) => c.image).slice(0, 8).forEach((c) => {
+      const a = document.createElement("a");
+      a.className = "feature-card";
+      a.href = "cards.html?game=" + c.game;
+      const img = document.createElement("img");
+      img.src = c.image; img.alt = c.name; img.loading = "lazy";
+      const cap = document.createElement("div");
+      cap.className = "feature-cap";
+      const n = document.createElement("strong"); n.textContent = c.name;
+      const s = document.createElement("span"); s.textContent = c.set + " · " + c.rarity;
+      cap.append(n, s);
+      a.append(img, cap);
+      grid.append(a);
+    });
   </script>
 </body>
 </html>
